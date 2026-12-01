@@ -7,9 +7,9 @@ const Cart = () => {
     const {cart} = useContext(CartContext)
     console.log(cart)
     return (
-        <div>
-            <span className={styles.cartCount}>{cart.length}</span>
-            <NavLink to='/cart' className={styles.navLink}>🛒 CART </NavLink>
+        <div className={styles.holder}>
+            
+            <NavLink to='/cart' className={styles.navLink}>CART <span className={styles.cartCount}>{cart.length}</span></NavLink>
         </div>
     )
 }
