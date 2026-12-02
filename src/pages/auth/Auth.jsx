@@ -10,7 +10,13 @@ const Auth = ({ title, image, content, buttonTitle }) => {
                 <NavBar />
             </ToggleProvider>
             <div className={pageStyling.authContent}>
-            {content}
+                <div style={{ backgroundImage: `url(${image})` }} className={pageStyling.left}></div>
+                <div className={pageStyling.right}>
+                    <div className={pageStyling.rightContent}>
+                        <h1 className={pageStyling.title}>{title.toUpperCase()}</h1>
+                        {content}
+                    </div>
+                </div>
             </div>
         </div>
     )

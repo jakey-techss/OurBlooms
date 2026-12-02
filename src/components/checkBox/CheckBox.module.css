@@ -1,0 +1,15 @@
+.check{
+    display: flex;
+    align-items: center;
+    justify-content: start;
+    padding-left: 4px;
+    gap:4px;
+    margin-top: 4px;
+}
+.label{
+    font-family: "Outfit", sans-serif;
+    font-optical-sizing: auto;
+    font-weight:700;
+    font-size: 12px;
+    font-style: normal;
+}

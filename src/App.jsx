@@ -5,7 +5,8 @@ import About from "./pages/about/About"
 import CartProvider from "./components/cartContext/CartContext"
 import { supabase } from './supabaseClient'
 import Auth from "./pages/auth/Auth"
-import SignUpContent from "./components/SignUpContent"
+import SignUpContent from "./components/authContent/SignUpContent"
+import signUpFlower from './assets/signUpFlower.png'
 
 function App() {
 
@@ -17,7 +18,7 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/about" element={<About />} />
-          <Route path="/auth/signUp" element={<Auth content={<SignUpContent/>} />}/>
+          <Route path="/auth/signUp" element={<Auth content={<SignUpContent/>} image={signUpFlower} title={"Sign Up"}/>}/>
         </Routes>
       </CartProvider>
     </>

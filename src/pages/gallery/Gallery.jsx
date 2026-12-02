@@ -2,7 +2,7 @@ import React from 'react'
 import styles from '../../pages/Pages.module.css'
 import pageStyling from './Gallery.module.css'
 import NavBar from '../../components/nav/NavBar'
-
+import ToggleProvider from '../../components/nav/toggle/ToggleContext'
 import GalleryLayout from '../../components/galleryLayout/GalleryLayout'
 import Catalog from '../../components/catalog/Catalog'
 import ServiceCatalog from '../../components/serviceCatalog/ServiceCatalog'
