@@ -7,6 +7,10 @@ import { supabase } from './supabaseClient'
 import Auth from "./pages/auth/Auth"
 import SignUpContent from "./components/authContent/SignUpContent"
 import signUpFlower from './assets/signUpFlower.png'
+import loginFlower from './assets/loginFlower.png'
+import FPFlower from './assets/forgotPasswordFlower.png'
+import LoginContent from "./components/authContent/LoginContent"
+import ForgotPassword from "./components/authContent/ForgotPassword"
 
 function App() {
 
@@ -19,6 +23,8 @@ function App() {
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/about" element={<About />} />
           <Route path="/auth/signUp" element={<Auth content={<SignUpContent/>} image={signUpFlower} title={"Sign Up"}/>}/>
+          <Route path="/auth/login" element={<Auth content={<LoginContent/>} image={loginFlower} title={"Log In"}/>}/>
+          <Route path="/auth/forgotPassword" element={<Auth content={<ForgotPassword/>} image={FPFlower} title={"Reset Password"}/>}/>
         </Routes>
       </CartProvider>
     </>

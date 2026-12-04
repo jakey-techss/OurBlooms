@@ -2,5 +2,28 @@
     display: flex;
     width: 100%;
     gap:80px;
+}
+.bottom{
+    display: flex;
+    width: 104%;
+    margin-top: 2px;
     justify-content: space-between;
+    align-items: center;
+}
+.link{
+    color: #772E9B;
+    text-decoration: underline;
+    font-family: "Outfit", sans-serif;
+    font-optical-sizing: auto;
+    font-weight:700;
+    font-style: normal;
+    font-size: 12px;
+    margin-top: 12px;
+}
+.buttonHolder{
+    width:104%;
+    display: flex;
+    margin-top: 40px;
+    justify-content: center;
+    align-items: center;
 }
