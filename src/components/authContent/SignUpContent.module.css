@@ -3,6 +3,7 @@
     width: 100%;
     gap:80px;
 }
+
 .bottom{
     display: flex;
     width: 104%;
@@ -26,4 +27,34 @@
     margin-top: 40px;
     justify-content: center;
     align-items: center;
+}
+.error{
+    width: 104%;
+    border-radius: 8px;
+    padding: 6px 0px 6px 16px;
+    margin-top: 16px;
+    background-color: red;
+}
+.success{
+    width: 104%;
+    border-radius: 8px;
+    padding: 6px 0px 6px 16px;
+    margin-top: 16px;
+    background-color: forestgreen;
+}
+.errorMessage{
+    color: white;
+    font-family: "Outfit", sans-serif;
+    font-optical-sizing: auto;
+    font-weight:700;
+    font-size: 13px;
+    letter-spacing: 2%;
+    font-style: normal;
+    margin: 0;
+}
+@media (max-width: 1200px) {
+    .break{
+        flex-direction: column;
+        gap:0;
+    }
 }

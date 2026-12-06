@@ -19,7 +19,7 @@ const LoginContent = () => {
                     <Button title={'LOGIN'} />
                 </div>
                 <div className={styles.buttonHolder}>
-                    <Link to='/auth/signUp' className={styles.link}>ALREADY HAVE AN ACCOUNT?</Link>
+                    <Link to='/auth/signUp' className={styles.link}>DON'T HAVE AN ACCOUNT?</Link>
                 </div>
             </div>
         </form>

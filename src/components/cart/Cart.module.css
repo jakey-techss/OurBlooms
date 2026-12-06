@@ -13,9 +13,9 @@
 }
 
 .cartCount {
-    background-color: black;
+    background-color: #FFC800;
     text-align: center;
-    color: white;
+    color: black;
     font-family: "Outfit", sans-serif;
     position: relative;
     width: 50px;
