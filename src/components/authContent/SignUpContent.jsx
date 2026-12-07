@@ -5,6 +5,9 @@ import CheckBox from '../checkBox/CheckBox'
 import { Link } from 'react-router'
 import Button from '../button/Button'
 import { signUp } from '../../services/auth'
+import { supabase } from '../../supabaseClient'
+import { useContext } from 'react'
+import { UserContext } from '../../services/UserContext'
 
 const SignUpContent = () => {
     const [firstName, setFirstName] = useState("");
@@ -15,10 +18,21 @@ const SignUpContent = () => {
     const [checkBox, setBox] = useState(false);
     const [error, setError] = useState(null);
 
+    const { setUser } = useContext(UserContext)
+    
     return (
-        <form className={styles.form} onSubmit={(e) => {
+        <form className={styles.form} onSubmit={async (e) => {
             e.preventDefault()
             setError(signUp(email, firstName, lastName, password, confirmPassword, checkBox))
+            if (error === null) {
+                const { data: { session }, sessionErrorMessage } = await supabase.auth.getSession()
+                if (sessionErrorMessage) {
+                    return sessionErrorMessage.message
+                }
+
+                
+                setUser(session.user)
+            }
         }}>
             <div>
                 <div className={styles.break}>
@@ -33,10 +47,10 @@ const SignUpContent = () => {
                     <Link to='/auth/login' className={styles.link}>LOGIN INSTEAD?</Link>
                 </div>
                 <div>
-                    {!error ??
+                    {error != null ?
                         <div className={styles.error}>
                             <p className={styles.errorMessage}>{error}</p>
-                        </div>
+                        </div> : <div></div>
                     }
                 </div>
                 <div className={styles.buttonHolder}>

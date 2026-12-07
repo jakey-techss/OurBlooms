@@ -1,14 +1,15 @@
 import { supabase } from "../supabaseClient"
 
+
 export async function signUp(email, first_name, last_name, password, confirm_password, tandc) {
     if (first_name.length < 2) {
         return "Invalid first name"
     }
-    if(first_name.includes(" ")){
-        return "First name should have no spaces"
+    if (first_name.includes(" ")) {
+        first_name.trim()
     }
-    if(last_name.includes(" ")){
-        return "Last name should have no spaces"
+    if (last_name.includes(" ")) {
+        last_name.trim()
     }
     if (last_name.length < 2) {
         return "Invalid last name"
@@ -29,7 +30,7 @@ export async function signUp(email, first_name, last_name, password, confirm_pas
         return "Password must contain an uppercase letter"
     }
     if (/[a-z]/.test(password) == false) {
-        return "Password must contain a lowecase letter"
+        return "Password must contain a lowercase letter"
     }
     if (password.trim() != confirm_password.trim()) {
         return "Passwords do not match"
@@ -47,14 +48,14 @@ export async function signUp(email, first_name, last_name, password, confirm_pas
         return error.message
     }
     const { data: { session }, sessionErrorMessage } = await supabase.auth.getSession()
-    if (sessionErrorMessage){
+    if (sessionErrorMessage) {
         return sessionErrorMessage.message
-    } 
+    }
 
     const { errorMessage } = await supabase.from('users')
-        .insert({ 
-            id: session.user.id, 
-            full_name: first_name+'_'+last_name,
+        .insert({
+            id: session.user.id,
+            full_name: first_name + '_' + last_name,
             cart: [],
             order_ids: [],
             payment_info: [],
@@ -65,8 +66,25 @@ export async function signUp(email, first_name, last_name, password, confirm_pas
     }
 
     
+
     return null
 }
 
+export async function login(email, password, remMe) {
+    if (!email.includes("@") || !email.includes(".")) {
+        return "Invalid email"
+    }
+    const { user, error } = await supabase.auth.signInWithPassword(
+        {
+            email: email,
+            password: password
+        }
+    )
+
+    if (error) {
+        return error.message
+    }
+
+}
 
 
