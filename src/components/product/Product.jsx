@@ -12,12 +12,7 @@ const Product = ({ title, cost, img }) => {
       </div>
       <img src={img} className={styles.image} />
       <div className={styles.buttonHolder}>
-        <button className={styles.addToCart}>Add To Cart</button>
-      </div>
-      <div className={styles.additionalButton}>
-        <button className={styles.buttonNegate}>-</button>
-        <input value={0}/>
-        <button className={styles.button}>+</button>
+        <button className={styles.addToCart} onClick={() => { addToCart({ title, cost, img }) }}>Add To Cart</button>
       </div>
     </div>
   )
