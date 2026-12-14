@@ -23,13 +23,15 @@ const SignUpContent = () => {
     return (
         <form className={styles.form} onSubmit={async (e) => {
             e.preventDefault()
-            setError(signUp(email, firstName, lastName, password, confirmPassword, checkBox))
+            setError(await signUp(email, firstName, lastName, password, confirmPassword, checkBox))
+            if(error != null){
+                return
+            }
             if (error === null) {
                 const { data: { session }, sessionErrorMessage } = await supabase.auth.getSession()
                 if (sessionErrorMessage) {
-                    return sessionErrorMessage.message
+                    setError(sessionErrorMessage.message)
                 }
-
                 
                 setUser(session.user)
             }
@@ -50,7 +52,9 @@ const SignUpContent = () => {
                     {error != null ?
                         <div className={styles.error}>
                             <p className={styles.errorMessage}>{error}</p>
-                        </div> : <div></div>
+                        </div>
+                        :
+                        <div></div>
                     }
                 </div>
                 <div className={styles.buttonHolder}>

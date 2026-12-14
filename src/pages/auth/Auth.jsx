@@ -5,10 +5,24 @@ import styles from '../../pages/Pages.module.css'
 import pageStyling from './Auth.module.css'
 import { UserContext } from '../../services/UserContext'
 import UserProfile from '../../components/authContent/UserProfile'
+import { supabase } from '../../supabaseClient'
 
 const Auth = ({ title, image, content }) => {
-    const { user } = useContext(UserContext)
-    console.log(user)
+    const { user, setUser } = useContext(UserContext)
+
+    async function checkSession() {
+        const { data: { session }, sessionErrorMessage } = await supabase.auth.getSession()
+        if (sessionErrorMessage) {
+            setError(sessionErrorMessage.message)
+            return
+        }
+        if (session != null) {
+            setUser(session.user)
+        }
+    }
+    if (user == null) {
+        checkSession()
+    }
     return (
         <div className={styles.body}>
             <ToggleProvider>

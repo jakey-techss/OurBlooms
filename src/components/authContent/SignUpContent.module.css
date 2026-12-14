@@ -20,6 +20,10 @@
     font-style: normal;
     font-size: 12px;
     margin-top: 12px;
+    border: none;
+}
+.link:hover{
+    cursor: pointer;
 }
 .buttonHolder{
     width:104%;

@@ -1,7 +1,7 @@
-.heading1{
+.heading1 {
     font-family: "Outfit", sans-serif;
     font-optical-sizing: auto;
-    font-weight:700;
+    font-weight: 700;
     font-style: normal;
     font-size: 50px;
     line-height: 140%;
@@ -9,51 +9,80 @@
     letter-spacing: -2%;
     text-align: start;
 }
-.para1{
+
+.para1 {
     width: 85%;
     font-size: 16px;
     line-height: 140%;
     letter-spacing: -2.5%;
     font-family: "Outfit", sans-serif;
     font-optical-sizing: auto;
-    font-weight:400;
+    font-weight: 400;
     color: #575757;
     font-style: normal;
 }
-.item{
+
+.button {
+    background-color: #FFC800;
+    padding: 4px 40px 4px 40px;
+    border: none;
+    border-radius: 4px;
+    font-family: "Hanuman", serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    height: 40px;
+    font-size: 15px;
+    margin-top:8px;
+    font-style: normal
+}
+
+@media (max-width: 799px) {
+    .button {
+        font-size: 14px;
+    }
+}
+
+.item {
     display: flex;
     border-top: solid 1px black;
     padding-top: 80px;
     padding-bottom: 80px;
 }
-.img{
-    width:488px;
+
+.img {
+    width: 488px;
     height: 421px;
 }
-.textHolder{
+
+.textHolder {
     width: 100%;
 }
+
 @media (max-width: 1200px) {
-    .heading1{
+    .heading1 {
         font-size: 45px;
         text-align: center;
     }
-    .para1{
+
+    .para1 {
         text-align: center;
         width: 100%;
     }
-    .img{
+
+    .img {
         width: 370px;
         height: auto;
     }
-    .item{
+
+    .item {
         flex-wrap: wrap;
         justify-content: center;
         align-items: center;
     }
 }
+
 @media (max-width: 800px) {
-    .heading1{
+    .heading1 {
         font-size: 36px;
     }
 }

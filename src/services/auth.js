@@ -65,9 +65,8 @@ export async function signUp(email, first_name, last_name, password, confirm_pas
         return errorMessage.message
     }
 
-    
-
     return null
+
 }
 
 export async function login(email, password, remMe) {
@@ -85,6 +84,18 @@ export async function login(email, password, remMe) {
         return error.message
     }
 
+    return null
+
 }
 
 
+export async function logOut() {
+    const { error } = await supabase.auth.signOut();
+    if (error) {
+        console.error('Error during logout:', error.message);
+    }
+}
+
+export async function resetPassword(email) {
+    
+}
